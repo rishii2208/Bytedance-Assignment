@@ -1,5 +1,3 @@
-
-
 ### 1. Clone the repository
 
 ```bash
@@ -81,6 +79,7 @@ The API will be available at `http://localhost:8000/`
 ### Authentication
 
 #### Register a new user
+
 ```
 POST /api/auth/register/
 Content-Type: application/json
@@ -94,6 +93,7 @@ Content-Type: application/json
 ```
 
 #### Login
+
 ```
 POST /api/auth/login/
 Content-Type: application/json
@@ -105,6 +105,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "message": "Login successful",
@@ -123,11 +124,13 @@ Response:
 ### Patient Management (Authenticated)
 
 **Note**: Include the JWT token in the Authorization header for all authenticated requests:
+
 ```
 Authorization: Bearer <access_token>
 ```
 
 #### Create a patient
+
 ```
 POST /api/patients/
 Authorization: Bearer <access_token>
@@ -144,18 +147,21 @@ Content-Type: application/json
 ```
 
 #### Get all patients
+
 ```
 GET /api/patients/
 Authorization: Bearer <access_token>
 ```
 
 #### Get a specific patient
+
 ```
 GET /api/patients/<id>/
 Authorization: Bearer <access_token>
 ```
 
 #### Update a patient
+
 ```
 PUT /api/patients/<id>/
 Authorization: Bearer <access_token>
@@ -172,6 +178,7 @@ Content-Type: application/json
 ```
 
 #### Delete a patient
+
 ```
 DELETE /api/patients/<id>/
 Authorization: Bearer <access_token>
@@ -180,6 +187,7 @@ Authorization: Bearer <access_token>
 ### Doctor Management (Authenticated)
 
 #### Create a doctor
+
 ```
 POST /api/doctors/
 Authorization: Bearer <access_token>
@@ -196,18 +204,21 @@ Content-Type: application/json
 ```
 
 #### Get all doctors
+
 ```
 GET /api/doctors/
 Authorization: Bearer <access_token>
 ```
 
 #### Get a specific doctor
+
 ```
 GET /api/doctors/<id>/
 Authorization: Bearer <access_token>
 ```
 
 #### Update a doctor
+
 ```
 PUT /api/doctors/<id>/
 Authorization: Bearer <access_token>
@@ -224,6 +235,7 @@ Content-Type: application/json
 ```
 
 #### Delete a doctor
+
 ```
 DELETE /api/doctors/<id>/
 Authorization: Bearer <access_token>
@@ -232,6 +244,7 @@ Authorization: Bearer <access_token>
 ### Patient-Doctor Mapping (Authenticated)
 
 #### Assign a doctor to a patient
+
 ```
 POST /api/mappings/
 Authorization: Bearer <access_token>
@@ -245,18 +258,21 @@ Content-Type: application/json
 ```
 
 #### Get all mappings
+
 ```
 GET /api/mappings/
 Authorization: Bearer <access_token>
 ```
 
 #### Get all doctors assigned to a specific patient
+
 ```
 GET /api/mappings/patient/<patient_id>/
 Authorization: Bearer <access_token>
 ```
 
 #### Remove a doctor from a patient
+
 ```
 DELETE /api/mappings/<id>/
 Authorization: Bearer <access_token>
@@ -265,6 +281,7 @@ Authorization: Bearer <access_token>
 ## Model Schemas
 
 ### Patient
+
 - `name`: String (required)
 - `age`: Integer (required, 0-150)
 - `gender`: Choice (M/F/O) (required)
@@ -273,6 +290,7 @@ Authorization: Bearer <access_token>
 - `medical_history`: Text (optional)
 
 ### Doctor
+
 - `name`: String (required)
 - `specialization`: Choice (CARDIOLOGY/NEUROLOGY/ORTHOPEDICS/PEDIATRICS/DERMATOLOGY/GENERAL/OTHER) (required)
 - `contact`: String (required)
@@ -281,6 +299,7 @@ Authorization: Bearer <access_token>
 - `qualification`: String (required)
 
 ### PatientDoctorMapping
+
 - `patient`: ForeignKey to Patient (required)
 - `doctor`: ForeignKey to Doctor (required)
 - `notes`: Text (optional)
@@ -296,11 +315,13 @@ Authorization: Bearer <access_token>
 ## Testing
 
 You can test the API endpoints using:
+
 - **Postman**: Import the endpoints and test them
 - **cURL**: Use command-line requests
 - **Django REST Framework Browsable API**: Navigate to endpoints in your browser
 
 Example with cURL:
+
 ```bash
 # Register a user
 curl -X POST http://localhost:8000/api/auth/register/ \
@@ -346,6 +367,7 @@ Access the Django admin panel at `http://localhost:8000/admin/` to manage data t
 ## Error Handling
 
 The API includes comprehensive error handling:
+
 - 400 Bad Request: Validation errors
 - 401 Unauthorized: Authentication required
 - 404 Not Found: Resource not found

@@ -1,4 +1,3 @@
-
 ## Setup
 
 1. Import these requests into Postman
@@ -21,6 +20,7 @@
 ```
 
 **Expected Response** (201 Created):
+
 ```json
 {
   "message": "User registered successfully",
@@ -48,6 +48,7 @@
 ```
 
 **Expected Response** (200 OK):
+
 ```json
 {
   "message": "Login successful",
@@ -74,12 +75,14 @@
 **POST** `{{base_url}}/api/patients/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "name": "Jane Smith",
@@ -92,6 +95,7 @@ Content-Type: application/json
 ```
 
 **Expected Response** (201 Created):
+
 ```json
 {
   "message": "Patient created successfully",
@@ -116,11 +120,13 @@ Content-Type: application/json
 **GET** `{{base_url}}/api/patients/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
 
 **Expected Response** (200 OK):
+
 ```json
 {
   "count": 2,
@@ -149,6 +155,7 @@ Authorization: Bearer {{token}}
 **GET** `{{base_url}}/api/patients/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
@@ -158,12 +165,14 @@ Authorization: Bearer {{token}}
 **PUT** `{{base_url}}/api/patients/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "name": "Jane Smith Updated",
@@ -180,11 +189,13 @@ Content-Type: application/json
 **DELETE** `{{base_url}}/api/patients/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
 
 **Expected Response** (200 OK):
+
 ```json
 {
   "message": "Patient deleted successfully"
@@ -200,12 +211,14 @@ Authorization: Bearer {{token}}
 **POST** `{{base_url}}/api/doctors/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "name": "Dr. Sarah Johnson",
@@ -218,6 +231,7 @@ Content-Type: application/json
 ```
 
 **Specialization Options:**
+
 - CARDIOLOGY
 - NEUROLOGY
 - ORTHOPEDICS
@@ -227,6 +241,7 @@ Content-Type: application/json
 - OTHER
 
 **Expected Response** (201 Created):
+
 ```json
 {
   "message": "Doctor created successfully",
@@ -251,6 +266,7 @@ Content-Type: application/json
 **GET** `{{base_url}}/api/doctors/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
@@ -260,6 +276,7 @@ Authorization: Bearer {{token}}
 **GET** `{{base_url}}/api/doctors/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
@@ -269,12 +286,14 @@ Authorization: Bearer {{token}}
 **PUT** `{{base_url}}/api/doctors/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "name": "Dr. Sarah Johnson",
@@ -291,6 +310,7 @@ Content-Type: application/json
 **DELETE** `{{base_url}}/api/doctors/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
@@ -304,12 +324,14 @@ Authorization: Bearer {{token}}
 **POST** `{{base_url}}/api/mappings/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 Content-Type: application/json
 ```
 
 **Body:**
+
 ```json
 {
   "patient": 1,
@@ -319,6 +341,7 @@ Content-Type: application/json
 ```
 
 **Expected Response** (201 Created):
+
 ```json
 {
   "message": "Doctor assigned to patient successfully",
@@ -342,6 +365,7 @@ Content-Type: application/json
 **GET** `{{base_url}}/api/mappings/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
@@ -351,11 +375,13 @@ Authorization: Bearer {{token}}
 **GET** `{{base_url}}/api/mappings/patient/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
 
 **Expected Response** (200 OK):
+
 ```json
 {
   "patient": {
@@ -384,11 +410,13 @@ Authorization: Bearer {{token}}
 **DELETE** `{{base_url}}/api/mappings/1/`
 
 **Headers:**
+
 ```
 Authorization: Bearer {{token}}
 ```
 
 **Expected Response** (200 OK):
+
 ```json
 {
   "message": "Doctor removed from patient successfully"
@@ -400,6 +428,7 @@ Authorization: Bearer {{token}}
 ## Error Response Examples
 
 ### 400 Bad Request
+
 ```json
 {
   "name": ["This field is required."],
@@ -408,6 +437,7 @@ Authorization: Bearer {{token}}
 ```
 
 ### 401 Unauthorized
+
 ```json
 {
   "detail": "Authentication credentials were not provided."
@@ -423,6 +453,7 @@ or
 ```
 
 ### 404 Not Found
+
 ```json
 {
   "detail": "Not found."
